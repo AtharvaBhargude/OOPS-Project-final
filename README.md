@@ -10,20 +10,27 @@ How to compile and run (Windows PowerShell):
 cd C:\Users\athar\OneDrive\Desktop\oops_project
 ```
 
-2. Compile:
+2. Start MongoDB locally, or set `MONGODB_URI` and `MONGODB_DB` to point to your MongoDB instance.
+
+3. Compile:
 
 ```powershell
-javac -d out -sourcepath src src\Main.java src\LoginFrame.java src\DashboardFrame.java src\DBHelper.java src\models\*.java
+javac -cp "lib/*" -d out -sourcepath src src\Main.java src\LoginFrame.java src\DashboardFrame.java src\DBHelper.java src\MongoDBHelper.java src\ProfileDialog.java src\models\*.java
 ```
 
-3. Run:
+4. Run:
 
 ```powershell
-java -cp out Main
+java -cp "out;lib/*" Main
 ```
 
-Data files will be stored under `data/` inside the project folder.
+Default MongoDB settings:
+
+- `MONGODB_URI=mongodb://localhost:27017`
+- `MONGODB_DB=oops_project`
+
+If the MongoDB collections are empty, the app will try a one-time import from the legacy `.ser` files in `data/`.
 
 Notes:
-- This uses simple file-based serialization; do not use for production.
+- This now uses MongoDB for persistence.
 - Passwords are stored as SHA-256 hashes.
